@@ -98,21 +98,8 @@
           <i class="fa-solid fa-microchip"></i>
         </div>
         <div>
-          <h1 class="text-base font-bold text-slate-100 leading-tight">Robótica Educacional</h1>
+          <h1 class="text-base font-bold text-slate-100 leading-tight">Tecnologia e Robótica e Educação Financeira</h1>
           <p class="text-xs text-teal-400 font-medium">Arduino: Entradas, Saídas e LED</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Barra de Progresso Global -->
-    <div class="hidden md:flex items-center space-x-4 flex-1 max-w-xs mx-8">
-      <div class="w-full">
-        <div class="flex justify-between text-xs font-semibold mb-1">
-          <span class="text-slate-400">Progresso do Estudo</span>
-          <span id="globalProgressPercent" class="text-teal-400">0%</span>
-        </div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-          <div id="globalProgressBar" class="h-full bg-gradient-to-r from-arduino to-emerald-400 transition-all duration-300 w-0"></div>
         </div>
       </div>
     </div>
@@ -137,10 +124,6 @@
               <span class="truncate">2. BUZZER PIEZO</span>
               <i class="fa-solid fa-circle-check text-xs text-slate-600 status-icon"></i>
             </a>
-            <a href="#sec-3" class="toc-link flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
-              <span class="truncate">3. LDR</span>
-              <i class="fa-solid fa-circle-check text-xs text-slate-600 status-icon"></i>
-            </a>
           </nav>
         </div>
       </div>
@@ -151,7 +134,7 @@
           <i class="fa-solid fa-graduation-cap text-arduino"></i>
           <span>STEM / Robótica</span>
         </div>
-        <p>Prof. Alain</p>
+        <p>Prof. Alain e Prof.ª Larissa</p>
       </div>
     </aside>
 
@@ -172,11 +155,11 @@
           </div>
 
           <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Arduino
+            Vivência com as Famílias - Tecnologia e Robótica e Educação Financeira
           </h1>
 
           <p class="text-slate-300 text-base md:text-lg max-w-3xl leading-relaxed">
-            Aprenda os fundamentos da robótica e eletrônica criando um sistema inteligente de acionamento por botão simulado no Tinkercad.
+            Explore, junto com seus filhos, diferentes possibilidades de aprendizagem
           </p>
 
           <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-800/80 text-xs md:text-sm">
@@ -223,20 +206,20 @@
               Esquema de Ligação
             </h3>
             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-              Pino Digital 2 + GND
+              BOTÃO + LED
             </span>
           </div>
 
           <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex justify-center">
             <img
-              src="botao1.png"
+              src="botao_led2.png"
               alt="Diagrama de ligação do botão (push-button) no pino 2 do Arduino" 
               class="max-w-full h-auto rounded-lg"
             >
           </div>
 
           <figcaption class="text-xs text-slate-400 text-center">
-          Esquema de ligação do <strong class="text-teal-300">Botão (Pino 2)</strong>  
+          Esquema de ligação do <strong class="text-teal-300">Botão e LED </strong>  
           </figcaption>
         </figure>
 
@@ -265,8 +248,8 @@
           <pre class="p-5 text-xs md:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code id="mainArduinoCode"><span class="text-slate-500">// PROJETO: CONTROLE DE LED COM BOTÃO - CÓDIGO BASE</span>
 
       <span class="text-slate-500">// Definição dos pinos</span>
-      <span class="text-purple-400">int</span> botao = <span class="text-amber-300">2</span>;
-      <span class="text-purple-400">int</span> led = <span class="text-amber-300">13</span>;
+      <span class="text-purple-400">int</span> botao = <span class="text-amber-300">5</span>;
+      <span class="text-purple-400">int</span> led = <span class="text-amber-300">9</span>;
 
       <span class="text-purple-400">void</span> <span class="text-blue-400">setup</span>() {
         <span class="text-slate-500">// Configura o pino do botão como entrada</span>
@@ -289,33 +272,9 @@
       }</code></pre>
         </div>
 
-        <!-- 3. Análise Técnica e Didática do Código -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <article class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 class="font-bold text-teal-300 text-sm">1. Variáveis de Pino</h3>
-            <p class="text-slate-400 leading-relaxed">
-              Criamos <code class="text-amber-300">int botao = 2;</code> e <code class="text-amber-300">int led = 13;</code> para facilitar a troca de portas em um só lugar caso a montagem mude.
-            </p>
-          </article>
-
-          <article class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 class="font-bold text-teal-300 text-sm">2. Função setup()</h3>
-            <p class="text-slate-400 leading-relaxed">
-              Executada uma única vez ao ligar a placa. Define quem vai ler sinais (<code class="text-teal-300">INPUT</code>) e quem vai enviar corrente (<code class="text-teal-300">OUTPUT</code>).
-            </p>
-          </article>
-
-          <article class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-            <h3 class="font-bold text-teal-300 text-sm">3. Decisão no loop()</h3>
-            <p class="text-slate-400 leading-relaxed">
-              A estrutura <code class="text-purple-400">if/else</code> avalia continuamente o estado lido por <code class="text-teal-400">digitalRead</code> e decide se acende ou apaga o LED.
-            </p>
-          </article>
-        </div>
-
   
         <div class="flex items-center space-x-3">
-          <h2 class="text-2xl md:text-3xl font-bold text-white">Desafios</h2>
+          <h2 class="text-2xl md:text-3xl font-bold text-white">Desafio: Programe os três LEDs e Botões</h2>
         </div>
 
          <!-- Lista de Desafios Sequenciais -->
@@ -324,34 +283,37 @@
           <!-- Desafio 1 -->
           <div id="c1-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
             <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Desafio 1</span>
-              <h3 class="text-lg font-bold text-white">Inverter o comportamento do LED</h3>
+              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Variáveis</span>
+              <h3 class="text-lg font-bold text-white">Adicione as seis variáveis</h3>
             </div>
-            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Fazer o LED permanecer aceso quando o botão estiver solto e apagar quando for pressionado.</p>
+            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Configurar as variáveis dos pinos dos botões e LEDs.</p>
             <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300">
-              <span class="text-slate-500">// Alteração na instrução condicional no loop():</span><br>
-              <span class="text-purple-400">if</span> (estadoBotao == <span class="text-teal-300">LOW</span>) { <span class="text-slate-500">// Se botão estiver solto</span><br>
-              &nbsp;&nbsp;<span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Liga LED</span><br>
-              } <span class="text-purple-400">else</span> {<br>
-              &nbsp;&nbsp;<span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Desliga LED</span><br>
-              }
+                    <span class="text-slate-500">// Definição dos pinos</span><br>
+                    <span class="text-purple-400">int</span> botao1 = <span class="text-amber-300">5</span>;<br>
+                    <span class="text-purple-400">int</span> botao2 = <span class="text-amber-300">6</span>;<br>
+                    <span class="text-purple-400">int</span> botao3 = <span class="text-amber-300">7</span>;<br>
+                    <span class="text-purple-400">int</span> led1 = <span class="text-amber-300">9</span>;<br>
+                    <span class="text-purple-400">int</span> led2 = <span class="text-amber-300">10</span>;<br>
+                    <span class="text-purple-400">int</span> led3 = <span class="text-amber-300">11</span>;<br>
             </div>
           </div>
 
           <!-- Desafio 2 -->
           <div id="c2-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
             <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Desafio 2</span>
-              <h3 class="text-lg font-bold text-white">Alterar o tempo de acionamento (Delay)</h3>
+              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Void Setup()</span>
+              <h3 class="text-lg font-bold text-white">Configurar os seis pinos</h3>
             </div>
-            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Manter o LED aceso por 2 segundos (2000 ms) após o clique no botão.</p>
+            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Configurar os pinos dos botões e LEDs como entradas e saídas.</p>
             <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300">
-              <span class="text-purple-400">if</span> (estadoBotao == <span class="text-teal-300">HIGH</span>) {<br>
-              &nbsp;&nbsp;<span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">HIGH</span>);<br>
-              &nbsp;&nbsp;<span class="text-teal-400">delay</span>(<span class="text-amber-300">2000</span>); <span class="text-slate-500">// Mantém aceso por 2 segundos</span><br>
-              } <span class="text-purple-400">else</span> {<br>
-              &nbsp;&nbsp;<span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">LOW</span>);<br>
-              }
+              <span class="text-slate-500">// Configura o pino do botão como entrada</span><br>
+              <span class="text-teal-400">pinMode</span>(botao1, <span class="text-teal-300">INPUT</span>);<br>
+              <span class="text-teal-400">pinMode</span>(botao2, <span class="text-teal-300">INPUT</span>);<br>
+              <span class="text-teal-400">pinMode</span>(botao3, <span class="text-teal-300">INPUT</span>);<br>
+              <span class="text-slate-500">// Configura o pino do LED como saída</span><br>
+              <span class="text-teal-400">pinMode</span>(led1, <span class="text-teal-300">OUTPUT</span>);<br>
+              <span class="text-teal-400">pinMode</span>(led2, <span class="text-teal-300">OUTPUT</span>);<br>
+              <span class="text-teal-400">pinMode</span>(led3, <span class="text-teal-300">OUTPUT</span>);
             </div>
 
           </div>
@@ -359,22 +321,118 @@
           <!-- Desafio 3 -->
           <div id="c3-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
             <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Desafio 3</span>
-              <h3 class="text-lg font-bold text-white">Criar um sinalizador luminoso (Laço for)</h3>
+              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Void Loop()</span>
+              <h3 class="text-lg font-bold text-white">Configuração das variáveis do botão</h3>
             </div>
-            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Fazer o LED piscar 3 vezes seguidas ao pressionar o botão.</p>
+            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Criar as três variáveis para armazenar o estado dos botões.</p>
             <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300">
-              <span class="text-purple-400">if</span> (estadoBotao == <span class="text-teal-300">HIGH</span>) {<br>
-              &nbsp;&nbsp;<span class="text-purple-400">for</span> (<span class="text-purple-400">int</span> i = 0; i &lt; 3; i++) {<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">HIGH</span>);<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-teal-400">delay</span>(<span class="text-amber-300">300</span>);<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">LOW</span>);<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-teal-400">delay</span>(<span class="text-amber-300">300</span>);<br>
-              &nbsp;&nbsp;}<br>
+              <span class="text-slate-500">// Lê o estado lógico dos botões (HIGH ou LOW)</span><br>
+              <span class="text-purple-400">int</span> estadoBotao1 = <span class="text-teal-400">digitalRead</span>(botao1);<br>
+              <span class="text-purple-400">int</span> estadoBotao2 = <span class="text-teal-400">digitalRead</span>(botao2);<br>
+              <span class="text-purple-400">int</span> estadoBotao3 = <span class="text-teal-400">digitalRead</span>(botao3);
+            </div>
+
+          </div>
+
+
+                    <!-- Desafio 4 -->
+          <div id="c3-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3">
+              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Void Loop()</span>
+              <h3 class="text-lg font-bold text-white">Configuração das condições</h3>
+            </div>
+            <p class="text-sm text-slate-300"><strong>Objetivo:</strong> Criar as três condições para o funcionamento do loop.</p>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300">
+               <span class="text-slate-500">// Verifica se o botão está pressionado</span><br>
+              <span class="text-purple-400">if</span> (estadoBotao1 == <span class="text-teal-300">HIGH</span>) {<br>
+                <span class="text-teal-400">digitalWrite</span>(led1, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span><br></r>
+              } <span class="text-purple-400">else</span> {<br>
+                <span class="text-teal-400">digitalWrite</span>(led1, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span><br>
+              }<br></br>
+              <span class="text-purple-400"> if</span> (estadoBotao2 == <span class="text-teal-300">HIGH</span>) {<br>
+                <span class="text-teal-400">digitalWrite</span>(led2, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span><br>
+              } <span class="text-purple-400">else</span> {<br>
+                <span class="text-teal-400">digitalWrite</span>(led2, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span><br>
+              }<br></br>
+              <span class="text-purple-400"> if</span> (estadoBotao3 == <span class="text-teal-300">HIGH</span>) {<br>
+                <span class="text-teal-400">digitalWrite</span>(led3, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span><br>
+              } <span class="text-purple-400">else</span> {<br>
+                <span class="text-teal-400">digitalWrite</span>(led3, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span><br>
               }
             </div>
 
           </div>
+
+           <!-- 2. Bloco de Código com Sintaxe e Botão Copiar (Software) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Barra Superior Estilo Editor -->
+          <div class="bg-slate-800/80 px-4 py-3 flex items-center justify-between border-b border-slate-700/80">
+            <div class="flex items-center space-x-2">
+              <span class="w-3 h-3 rounded-full bg-red-500" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500" aria-hidden="true"></span>
+              <span class="text-xs font-mono text-slate-400 ml-2">controle_led_botao.ino</span>
+            </div>
+            <button 
+              id="copyCodeBtn" 
+              type="button"
+              aria-label="Copiar código Arduino"
+              class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-teal-300 text-xs font-medium transition-colors flex items-center space-x-2 cursor-pointer"
+            >
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copiar Código</span>
+            </button>
+          </div>
+
+          <!-- Código Fonte -->
+          <pre class="p-5 text-xs md:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code id="mainArduinoCode"><span class="text-slate-500">// PROJETO: CONTROLE DE LED COM BOTÃO - CÓDIGO BASE</span>
+
+      <span class="text-slate-500">// Definição dos pinos</span><br>
+      <span class="text-purple-400">int</span> botao1 = <span class="text-amber-300">5</span>;
+      <span class="text-purple-400">int</span> botao2 = <span class="text-amber-300">6</span>;
+      <span class="text-purple-400">int</span> botao3 = <span class="text-amber-300">7</span>;
+      <span class="text-purple-400">int</span> led1 = <span class="text-amber-300">9</span>;
+      <span class="text-purple-400">int</span> led2 = <span class="text-amber-300">10</span>;
+      <span class="text-purple-400">int</span> led3 = <span class="text-amber-300">11</span>;
+
+      <span class="text-purple-400">void</span> <span class="text-blue-400">setup</span>() {
+      <span class="text-slate-500">// Configura o pino do botão como entrada</span>
+      <span class="text-teal-400">pinMode</span>(botao1, <span class="text-teal-300">INPUT</span>);
+      <span class="text-teal-400">pinMode</span>(botao2, <span class="text-teal-300">INPUT</span>);
+      <span class="text-teal-400">pinMode</span>(botao3, <span class="text-teal-300">INPUT</span>);
+      <span class="text-slate-500">// Configura o pino do LED como saída</span>
+      <span class="text-teal-400">pinMode</span>(led1, <span class="text-teal-300">OUTPUT</span>);
+      <span class="text-teal-400">pinMode</span>(led2, <span class="text-teal-300">OUTPUT</span>);
+      <span class="text-teal-400">pinMode</span>(led3, <span class="text-teal-300">OUTPUT</span>);
+      }
+
+      <span class="text-purple-400">void</span> <span class="text-blue-400">loop</span>() {
+        <span class="text-slate-500">// Lê o estado lógico dos botões (HIGH ou LOW)</span><br>
+      <span class="text-purple-400">int</span> estadoBotao1 = <span class="text-teal-400">digitalRead</span>(botao1);
+      <span class="text-purple-400">int</span> estadoBotao2 = <span class="text-teal-400">digitalRead</span>(botao2);
+      <span class="text-purple-400">int</span> estadoBotao3 = <span class="text-teal-400">digitalRead</span>(botao3);
+
+      <span class="text-slate-500">// Verifica se o botão está pressionado</span><br>
+      <span class="text-purple-400">if</span> (estadoBotao1 == <span class="text-teal-300">HIGH</span>) {
+        <span class="text-teal-400">digitalWrite</span>(led1, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span></r>
+      } <span class="text-purple-400">else</span> {
+        <span class="text-teal-400">digitalWrite</span>(led1, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+      }
+
+      <span class="text-purple-400">if</span> (estadoBotao2 == <span class="text-teal-300">HIGH</span>) {
+        <span class="text-teal-400">digitalWrite</span>(led2, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span>
+      } <span class="text-purple-400">else</span> {
+        <span class="text-teal-400">digitalWrite</span>(led2, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+      }
+      
+      <span class="text-purple-400">if</span> (estadoBotao3 == <span class="text-teal-300">HIGH</span>) {
+        <span class="text-teal-400">digitalWrite</span>(led3, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span>
+      } <span class="text-purple-400">else</span> {
+        <span class="text-teal-400">digitalWrite</span>(led3, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+      }
+      }</code></pre>
+        </div>
+
 
         </div>
       </section>
@@ -389,7 +447,7 @@
           </div>
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Prática Guiada</span>
-            <h2 class="text-2xl md:text-3xl font-bold text-white">Acionando o Buzzer Piezo</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">Desafio extra: Adicionando o Buzzer Piezo</h2>
           </div>
         </header>
 
@@ -474,542 +532,121 @@
             <!-- Área do Código (sem tags <p> ou <br> internas para preservar a cópia limpa) -->
             <div class="bg-slate-950 p-5">
               <pre class="text-xs md:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code id="mainArduinoCode"><span class="text-slate-500">// PROJETO: BUZZER</span>
-      <span class="text-cyan-400">const int</span> pinoBuzzer = <span class="text-emerald-400">8</span>; <span class="text-slate-500">// Conecte o pino positivo do buzzer no pino digital 8</span>
+      <span class="text-cyan-400">const int</span> Buzzer = <span class="text-emerald-400">8</span>; <span class="text-slate-500">// Conecte o pino positivo do buzzer no pino digital 8</span>
 
       <span class="text-cyan-400">void</span> <span class="text-amber-400">setup</span>() {
-        <span class="text-amber-400">pinMode</span>(pinoBuzzer, <span class="text-cyan-300">OUTPUT</span>);
+        <span class="text-amber-400">pinMode</span>(Buzzer, <span class="text-cyan-300">OUTPUT</span>);
       }
 
       <span class="text-cyan-400">void</span> <span class="text-amber-400">loop</span>() {
-        <span class="text-slate-500">// Exemplo gerando bipes contínuos</span>
-        <span class="text-amber-400">tone</span>(pinoBuzzer, <span class="text-emerald-400">2000</span>); <span class="text-slate-500">// 2000 Hz por 200ms</span>
-        <span class="text-amber-400">delay</span>(<span class="text-emerald-400">200</span>);             <span class="text-slate-500">// Pausa de 500ms</span>
-        <span class="text-amber-400">noTone</span>(pinoBuzzer);        <span class="text-slate-500">// Para o som (opcional se a duração já parou)</span>
-
-        <span class="text-amber-400">delay</span>(<span class="text-emerald-400">500</span>);
+        <span class="text-purple-400">if</span> (estadoBotao == <span class="text-teal-300">HIGH</span>) {
+          <span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span>
+          <span class="text-amber-400">tone</span>(Buzzer, <span class="text-emerald-400">262</span>); <span class="text-slate-500">// Nota Dó</span>
+        
+        } <span class="text-purple-400">else</span> {
+          <span class="text-teal-400">digitalWrite</span>(led, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+          <span class="text-amber-400">noTone</span>(Buzzer);        <span class="text-slate-500">// Para o som</span>
+        }
+        
       }</code></pre>
+
+
+      
+
+
+
             </div>
           </div>
         </div>
 
-        <!-- 4. Lista de Desafios Sequenciais (Mão na Massa) -->
-        <div class="space-y-6 pt-2">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xl font-bold text-white">Desafios Práticos</h3>
-            <span class="text-xs text-slate-400">3 níveis progressivos</span>
+
+           <!-- 2. Bloco de Código com Sintaxe e Botão Copiar (Software) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Barra Superior Estilo Editor -->
+          <div class="bg-slate-800/80 px-4 py-3 flex items-center justify-between border-b border-slate-700/80">
+            <div class="flex items-center space-x-2">
+              <span class="w-3 h-3 rounded-full bg-red-500" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500" aria-hidden="true"></span>
+              <span class="text-xs font-mono text-slate-400 ml-2">controle_led_botao.ino</span>
+            </div>
+            <button 
+              id="copyCodeBtn" 
+              type="button"
+              aria-label="Copiar código Arduino"
+              class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-teal-300 text-xs font-medium transition-colors flex items-center space-x-2 cursor-pointer"
+            >
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copiar Código</span>
+            </button>
           </div>
 
-          <!-- Desafio 1 -->
-          <article id="c1-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-lg">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">
-                Desafio 1
-              </span>
-              <h4 class="text-xl font-bold text-white">Alarme de emergência</h4>
-            </div>
+          <!-- Código Fonte -->
+          <pre class="p-5 text-xs md:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code id="mainArduinoCode"><span class="text-slate-500">// PROJETO: CONTROLE DE LED COM BOTÃO - CÓDIGO BASE</span>
 
-            <div class="space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">Situação-problema</h5>
-              <p class="text-slate-300 leading-relaxed">
-                Imagine que você precisa criar um alarme sonoro para indicar uma situação de emergência. Esse alarme deverá produzir um som agudo, seguido de uma pequena pausa, repetindo o padrão continuamente.
-              </p>
-            </div>
+      <span class="text-slate-500">// Definição dos pinos</span><br>
+      <span class="text-purple-400">int</span> botao1 = <span class="text-amber-300">5</span>;
+      <span class="text-purple-400">int</span> botao2 = <span class="text-amber-300">6</span>;
+      <span class="text-purple-400">int</span> botao3 = <span class="text-amber-300">7</span>;
+      <span class="text-purple-400">int</span> led1 = <span class="text-amber-300">9</span>;
+      <span class="text-purple-400">int</span> led2 = <span class="text-amber-300">10</span>;
+      <span class="text-purple-400">int</span> led3 = <span class="text-amber-300">11</span>;
 
-            <div class="space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">O que você deverá fazer</h5>
-              <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
-                <li>Altere a frequência do buzzer para <strong class="text-white">3000 Hz</strong>.</li>
-                <li>Faça o buzzer tocar durante <strong class="text-white">500 milissegundos</strong>.</li>
-                <li>Configure uma pausa de <strong class="text-white">200 milissegundos</strong> entre os sons.</li>
-                <li>Garanta que o alarme continue funcionando enquanto o Arduino estiver ligado.</li>
-              </ol>
-            </div>
-
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-amber-400">Perguntas para análise</h5>
-              <ul class="list-disc list-inside space-y-1.5 text-slate-300 text-sm">
-                <li>O que acontece com o som quando aumentamos a frequência?</li>
-                <li>Qual comando controla o tempo de duração do som?</li>
-                <li>Qual comando determina o intervalo entre os bipes?</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Desafio 2 -->
-          <article id="c2-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-lg">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">
-                Desafio 2
-              </span>
-              <h4 class="text-xl font-bold text-white">Alarme com dois tipos de sons</h4>
-            </div>
-
-            <div class="space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">Situação-problema</h5>
-              <p class="text-slate-300 leading-relaxed">
-                Agora você deverá criar um alarme que utilize dois sons diferentes para representar uma situação de atenção. O primeiro som deverá ser <strong class="text-white">grave e longo</strong>. O segundo deverá ser <strong class="text-white">agudo e curto</strong>.
-              </p>
-            </div>
-
-            <div class="space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">O que você deverá fazer</h5>
-              <ol class="list-decimal list-inside space-y-2 text-slate-300">
-                <li>
-                  <strong class="text-white">Primeiro som:</strong>
-                  <ul class="list-disc list-inside pl-5 mt-1 space-y-1 text-slate-400">
-                    <li>Frequência: <span class="text-slate-200">500 Hz</span></li>
-                    <li>Duração: <span class="text-slate-200">1000 milissegundos</span></li>
-                  </ul>
-                </li>
-                <li>
-                  <strong class="text-white">Segundo som:</strong>
-                  <ul class="list-disc list-inside pl-5 mt-1 space-y-1 text-slate-400">
-                    <li>Frequência: <span class="text-slate-200">2500 Hz</span></li>
-                    <li>Duração: <span class="text-slate-200">200 milissegundos</span></li>
-                  </ul>
-                </li>
-                <li>Configure uma pausa de <strong class="text-white">500 milissegundos</strong> entre os dois sons.</li>
-                <li>Após executar os dois sons, o ciclo deverá recomeçar.</li>
-              </ol>
-            </div>
-
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-amber-400">Perguntas para análise</h5>
-              <ul class="list-disc list-inside space-y-1.5 text-slate-300 text-sm">
-                <li>Qual é a diferença entre os sons de 500 Hz e 2500 Hz?</li>
-                <li>Como podemos modificar a programação para deixar o segundo som mais longo?</li>
-                <li>Por que utilizamos o comando <code class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300 font-mono text-xs">delay()</code> entre os sons?</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Desafio 3 -->
-          <article id="c3-content" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-lg">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">
-                Desafio 3
-              </span>
-              <h4 class="text-xl font-bold text-white">Criando uma sequência musical</h4>
-            </div>
-
-            <div class="space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">Situação-problema</h5>
-              <p class="text-slate-300 leading-relaxed">
-                Você foi convidado a desenvolver um pequeno dispositivo musical utilizando Arduino. Sua missão é programar uma sequência de três notas musicais diferentes.
-              </p>
-            </div>
-
-            <div class="space-y-3">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">O que você deverá fazer</h5>
-              <p class="text-slate-300 text-sm">Programe o buzzer para reproduzir a seguinte sequência:</p>
-
-              <div class="overflow-x-auto rounded-xl border border-slate-800">
-                <table class="w-full text-left text-sm text-slate-300">
-                  <thead class="bg-slate-800/80 text-xs uppercase text-teal-300">
-                    <tr>
-                      <th scope="col" class="px-4 py-3">Nota</th>
-                      <th scope="col" class="px-4 py-3">Frequência</th>
-                      <th scope="col" class="px-4 py-3">Duração</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-800 bg-slate-950/60">
-                    <tr>
-                      <td class="px-4 py-2.5 font-medium text-white">Nota 1 (Dó)</td>
-                      <td class="px-4 py-2.5 font-mono text-emerald-400">262 Hz</td>
-                      <td class="px-4 py-2.5 font-mono">500 ms</td>
-                    </tr>
-                    <tr>
-                      <td class="px-4 py-2.5 font-medium text-white">Nota 2 (Mi)</td>
-                      <td class="px-4 py-2.5 font-mono text-emerald-400">330 Hz</td>
-                      <td class="px-4 py-2.5 font-mono">500 ms</td>
-                    </tr>
-                    <tr>
-                      <td class="px-4 py-2.5 font-medium text-white">Nota 3 (Sol)</td>
-                      <td class="px-4 py-2.5 font-mono text-emerald-400">392 Hz</td>
-                      <td class="px-4 py-2.5 font-mono">1000 ms</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <h5 class="text-sm font-semibold uppercase tracking-wider text-teal-400">Regras do desafio</h5>
-              <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
-                <li>O buzzer deverá reproduzir as três notas na ordem apresentada.</li>
-                <li>Entre cada nota, deverá existir uma pausa de <strong class="text-white">200 milissegundos</strong>.</li>
-                <li>Depois de tocar as três notas, deverá existir uma pausa de <strong class="text-white">1000 milissegundos</strong>.</li>
-                <li>A sequência deverá se repetir continuamente.</li>
-              </ol>
-            </div>
-          </article>
-
-        </div>
-
-      </section>
-
-      <!-- SEÇÃO 3: LDR -->
-      <section id="sec-3" class="modulo-ldr scroll-mt-24 space-y-6" aria-labelledby="titulo-ldr">
-        <!-- Cabeçalho da Seção -->
-        <header class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-arduino/20 text-teal-400 flex items-center justify-center font-bold text-lg border border-teal-500/30">
-            3
-          </div>
-          <h2 id="titulo-ldr" class="text-2xl md:text-3xl font-bold text-white">Sensor LDR</h2>
-        </header>
-
-        <!-- Introdução teórica -->
-        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-          <div class="flex items-center space-x-3">
-            <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Conceito</span>
-            <h3 class="text-lg font-bold text-white">Conhecendo o componente: LDR</h3>
-          </div>
-
-          <p class="text-sm text-slate-300">
-            O LDR é um componente eletrônico que altera sua resistência elétrica conforme a quantidade de luz que recebe.
-          </p>
-          <p class="text-sm text-slate-300">Seu funcionamento é bastante simples:</p>
-          <ul class="list-disc list-inside space-y-1 text-sm text-slate-300">
-            <li><strong class="text-white">Muita luz:</strong> a resistência elétrica diminui.</li>
-            <li><strong class="text-white">Pouca luz:</strong> a resistência elétrica aumenta.</li>
-          </ul>
-          <p class="text-sm text-slate-300">
-            O Arduino consegue identificar essas alterações por meio de uma entrada analógica.
-          </p>
-
-          <div class="pt-4 border-t border-slate-800 space-y-4">
-            <h3 class="text-lg font-bold text-white">Conhecendo a leitura analógica</h3>
-            <p class="text-sm text-slate-300">
-              O Arduino Uno possui entradas analógicas que permitem medir diferentes níveis de tensão.
-            </p>
-            <p class="text-sm text-slate-300">
-              Utilizando <code class="px-1.5 py-0.5 bg-slate-950 text-teal-300 border border-slate-800 rounded font-mono text-xs">analogRead()</code>, podemos obter valores entre:
-            </p>
-
-            <div class="overflow-x-auto rounded-xl border border-slate-800">
-              <table class="w-full text-left text-sm text-slate-300">
-                <thead class="bg-slate-950 text-xs uppercase text-teal-300 border-b border-slate-800">
-                  <tr>
-                    <th scope="col" class="px-4 py-3 font-bold">Valor</th>
-                    <th scope="col" class="px-4 py-3 font-bold">Interpretação</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800 bg-slate-950/40">
-                  <tr>
-                    <td class="px-4 py-3 font-mono text-xs text-teal-300">Próximo de 0</td>
-                    <td class="px-4 py-3">Tensão baixa</td>
-                  </tr>
-                  <tr>
-                    <td class="px-4 py-3 font-mono text-xs text-teal-300">Próximo de 512</td>
-                    <td class="px-4 py-3">Tensão intermediária</td>
-                  </tr>
-                  <tr>
-                    <td class="px-4 py-3 font-mono text-xs text-teal-300">Próximo de 1023</td>
-                    <td class="px-4 py-3">Tensão alta</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <aside class="alerta-importante bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-sm text-amber-200" role="note">
-              <p>
-                <strong class="text-amber-300">Importante:</strong> Esses valores representam a tensão medida pelo Arduino, não diretamente a quantidade de luz.
-              </p>
-            </aside>
-          </div>
-        </article>
-
-        <!-- 2. Esquema de Montagem (Separado do editor de código) -->
-              <figure class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-lg font-semibold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-microchip text-teal-400"></i>
-                    Esquema de Ligação
-                  </h3>
-                  <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-                    Pino analógico A0 + GND + 5v
-                  </span>
-                </div>
-
-                <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex justify-center">
-                  <img
-                    src="ldr.png"
-                    alt="Diagrama de ligação do LDR no pino analógico A0 e GND do Arduino"
-                    class="max-w-full h-auto rounded-lg"
-                  >
-                </div>
-
-                <figcaption class="text-xs text-slate-400 text-center">
-                  Conecte o terminal positivo (+) do LDR ao <strong class="text-slate-200">pino analógico A0</strong> o terminal negativo (–) ao <strong class="text-slate-200">GND</strong> terminal vcc (+) ao <strong class="text-slate-200">5V</strong>..
-                </figcaption>
-              </figure>
+      <span class="text-cyan-400">const int</span> Buzzer = <span class="text-emerald-400">8</span>; 
 
 
-        <!-- Lista de Experimentos e Desafios Sequenciais -->
-        <div class="space-y-6">
+      <span class="text-purple-400">void</span> <span class="text-blue-400">setup</span>() {
+      <span class="text-slate-500">// Configura o pino do botão como entrada</span>
+      <span class="text-teal-400">pinMode</span>(botao1, <span class="text-teal-300">INPUT</span>);
+      <span class="text-teal-400">pinMode</span>(botao2, <span class="text-teal-300">INPUT</span>);
+      <span class="text-teal-400">pinMode</span>(botao3, <span class="text-teal-300">INPUT</span>);
+      <span class="text-slate-500">// Configura o pino do LED como saída</span>
+      <span class="text-teal-400">pinMode</span>(led1, <span class="text-teal-300">OUTPUT</span>);
+      <span class="text-teal-400">pinMode</span>(led2, <span class="text-teal-300">OUTPUT</span>);
+      <span class="text-teal-400">pinMode</span>(led3, <span class="text-teal-300">OUTPUT</span>);
 
-          <!-- Seção 4: Primeiro Experimento -->
-          <article class="bloco-experimento bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4" aria-labelledby="titulo-exp-4">
-            <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Experimento</span>
-              <h3 id="titulo-exp-4" class="text-lg font-bold text-white">4. Primeiro Experimento — Descobrindo a luminosidade</h3>
-            </div>
-
-            <p class="text-sm text-slate-300">
-              Antes de criar qualquer sistema automatizado, precisamos aprender a receber informações do sensor.
-            </p>
-
-            <div class="space-y-1">
-              <h4 class="text-sm font-bold text-teal-300">Sua missão</h4>
-              <p class="text-sm text-slate-300">
-                Carregue o código abaixo no Arduino e observe os valores apresentados no Monitor Serial.
-              </p>
-            </div>
-
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Código inicial</h4>
-              <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">const int</span> pinoLDR = <span class="text-teal-300">A0</span>;
-
-      <span class="text-purple-400">void</span> <span class="text-teal-400">setup</span>() {
-        <span class="text-teal-400">Serial.begin</span>(<span class="text-amber-300">9600</span>);
+       <span class="text-amber-400">pinMode</span>(Buzzer, <span class="text-cyan-300">OUTPUT</span>);
       }
 
-      <span class="text-purple-400">void</span> <span class="text-teal-400">loop</span>() {
-        <span class="text-purple-400">int</span> luminosidade = <span class="text-teal-400">analogRead</span>(pinoLDR);
-        <span class="text-teal-400">Serial.println</span>(luminosidade);
-        <span class="text-teal-400">delay</span>(<span class="text-amber-300">500</span>);
-      }</code></pre>
-            </div>
-          </article>
+      <span class="text-purple-400">void</span> <span class="text-blue-400">loop</span>() {
+        <span class="text-slate-500">// Lê o estado lógico dos botões (HIGH ou LOW)</span><br>
+      <span class="text-purple-400">int</span> estadoBotao1 = <span class="text-teal-400">digitalRead</span>(botao1);
+      <span class="text-purple-400">int</span> estadoBotao2 = <span class="text-teal-400">digitalRead</span>(botao2);
+      <span class="text-purple-400">int</span> estadoBotao3 = <span class="text-teal-400">digitalRead</span>(botao3);
 
-          <!-- Desafio 1 -->
-          <article class="bloco-desafio bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4" aria-labelledby="titulo-desafio-1">
-            <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Desafio 1</span>
-              <h3 id="titulo-desafio-1" class="text-lg font-bold text-white">Identificando ambientes claros e escuros</h3>
-            </div>
-
-            <div class="space-y-1">
-              <h4 class="text-sm font-bold text-teal-300">Situação-problema</h4>
-              <p class="text-sm text-slate-300">
-                Imagine que você precisa desenvolver um dispositivo capaz de identificar se um ambiente está claro ou escuro.
-              </p>
-              <p class="text-sm text-slate-300">
-                O Arduino deverá analisar os valores recebidos pelo LDR e apresentar uma mensagem no Monitor Serial.
-              </p>
-            </div>
-
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Sua missão</h4>
-              <p class="text-sm text-slate-300">Modifique o código para que:</p>
-              <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-300">
-                <li>O Arduino realize a leitura do LDR.</li>
-                <li>Quando o valor for menor que 400, apresente a mensagem <code class="px-1.5 py-0.5 bg-slate-950 text-amber-200 border border-slate-800 rounded font-mono text-xs">"AMBIENTE ESCURO"</code>.</li>
-                <li>Quando o valor for maior ou igual a 400, apresente <code class="px-1.5 py-0.5 bg-slate-950 text-amber-200 border border-slate-800 rounded font-mono text-xs">"AMBIENTE ILUMINADO"</code>.</li>
-                <li>O sistema deverá atualizar as informações continuamente.</li>
-              </ol>
-            </div>
-
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Dicas de programação</h4>
-              <ol class="list-decimal list-inside space-y-3 text-sm text-slate-300">
-                <li class="space-y-2">
-                  <span>Criando uma condição:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">if</span> (luminosidade &lt; <span class="text-amber-300">400</span>) {
-        <span class="text-teal-400">Serial.println</span>(<span class="text-amber-200">"AMBIENTE ESCURO"</span>);
-      }</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Criando uma segunda possibilidade:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">else</span> {
-        <span class="text-teal-400">Serial.println</span>(<span class="text-amber-200">"AMBIENTE ILUMINADO"</span>);
-      }</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Realizando a leitura:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">int</span> luminosidade = <span class="text-teal-400">analogRead</span>(pinoLDR);</code></pre>
-                </li>
-              </ol>
-            </div>
-
-            <div class="caixa-perguntas bg-slate-950/70 border border-teal-500/30 rounded-xl p-4 space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Perguntas</h4>
-              <ul class="list-disc list-inside space-y-1 text-sm text-slate-300">
-                <li>O que significa o símbolo <code class="px-1.5 py-0.5 bg-slate-950 text-teal-300 border border-slate-800 rounded font-mono text-xs">&lt;</code>?</li>
-                <li>O que acontece quando o valor do sensor é exatamente 400?</li>
-                <li>Como podemos modificar o limite para identificar ambientes mais escuros?</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Desafio 2 -->
-          <article class="bloco-desafio bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4" aria-labelledby="titulo-desafio-2">
-            <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Desafio 2</span>
-              <h3 id="titulo-desafio-2" class="text-lg font-bold text-white">Luminária automática</h3>
-            </div>
-
-            <div class="space-y-1">
-              <h4 class="text-sm font-bold text-teal-300">Situação-problema</h4>
-              <p class="text-sm text-slate-300">
-                Imagine que você precisa desenvolver uma luminária inteligente para uma residência.
-              </p>
-              <p class="text-sm text-slate-300">
-                A luminária deverá acender automaticamente quando o ambiente estiver escuro e apagar quando houver iluminação suficiente.
-              </p>
-              <p class="text-sm text-slate-300">Agora vamos adicionar um LED ao circuito.</p>
-            </div>
-
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Montagem adicional</h4>
-              <div class="overflow-x-auto rounded-xl border border-slate-800">
-                <table class="w-full text-left text-sm text-slate-300">
-                  <thead class="bg-slate-950 text-xs uppercase text-teal-300 border-b border-slate-800">
-                    <tr>
-                      <th scope="col" class="px-4 py-3 font-bold">Componente</th>
-                      <th scope="col" class="px-4 py-3 font-bold">Conexão</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-800 bg-slate-950/40">
-                    <tr>
-                      <td class="px-4 py-3 font-medium text-white">Perna positiva do LED</td>
-                      <td class="px-4 py-3">Pino digital 3, utilizando resistor de 220 &Omega; em série</td>
-                    </tr>
-                    <tr>
-                      <td class="px-4 py-3 font-medium text-white">Perna negativa do LED</td>
-                      <td class="px-4 py-3 font-mono text-xs text-teal-300">GND</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Sua missão</h4>
-              <p class="text-sm text-slate-300">Modifique a programação para que:</p>
-              <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-300">
-                <li>O Arduino continue monitorando a luminosidade.</li>
-                <li>Quando o valor do LDR for menor que 400, o LED deverá acender.</li>
-                <li>Quando o valor for maior ou igual a 400, o LED deverá apagar.</li>
-                <li>O sistema deverá funcionar automaticamente.</li>
-              </ol>
-            </div>
-
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Dicas de programação</h4>
-              <ol class="list-decimal list-inside space-y-3 text-sm text-slate-300">
-                <li class="space-y-2">
-                  <span>Definindo o pino do LED:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">const int</span> pinoLED = <span class="text-amber-300">9</span>;</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Configurando o LED como saída:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-teal-400">pinMode</span>(pinoLED, <span class="text-teal-300">OUTPUT</span>);</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Acendendo o LED:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-teal-400">digitalWrite</span>(pinoLED, <span class="text-teal-300">HIGH</span>);</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Apagando o LED:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-teal-400">digitalWrite</span>(pinoLED, <span class="text-teal-300">LOW</span>);</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Estrutura condicional:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">if</span> (luminosidade &lt; <span class="text-amber-300">400</span>) {
-        <span class="text-teal-400">digitalWrite</span>(pinoLED, <span class="text-teal-300">HIGH</span>);
+      <span class="text-slate-500">// Verifica se o botão está pressionado</span><br>
+      <span class="text-purple-400">if</span> (estadoBotao1 == <span class="text-teal-300">HIGH</span>) {
+        <span class="text-teal-400">digitalWrite</span>(led1, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span></r>
+      <span class="text-amber-400">tone</span>(Buzzer, <span class="text-emerald-400">262</span>); <span class="text-slate-500">// Nota Dó</span>
+        
       } <span class="text-purple-400">else</span> {
-        <span class="text-teal-400">digitalWrite</span>(pinoLED, <span class="text-teal-300">LOW</span>);
+        <span class="text-teal-400">digitalWrite</span>(led1, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+        <span class="text-amber-400">noTone</span>(Buzzer); <span class="text-slate-500">// Para o som</span>
+      }
+
+      <span class="text-purple-400">if</span> (estadoBotao2 == <span class="text-teal-300">HIGH</span>) {
+        <span class="text-teal-400">digitalWrite</span>(led2, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span>
+        <span class="text-amber-400">tone</span>(Buzzer, <span class="text-emerald-400">294</span>); <span class="text-slate-500">// Nota Ré</span>
+      } <span class="text-purple-400">else</span> {
+        <span class="text-teal-400">digitalWrite</span>(led2, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+        <span class="text-amber-400">noTone</span>(Buzzer); <span class="text-slate-500">// Para o som</span>
+      }
+      
+      <span class="text-purple-400">if</span> (estadoBotao3 == <span class="text-teal-300">HIGH</span>) {
+        <span class="text-teal-400">digitalWrite</span>(led3, <span class="text-teal-300">HIGH</span>); <span class="text-slate-500">// Acende o LED</span >
+        <span class="text-amber-400">tone</span>(Buzzer, <span class="text-emerald-400">330</span>); <span class="text-slate-500">// Nota Mi</span>
+      } <span class="text-purple-400">else</span> {
+        <span class="text-teal-400">digitalWrite</span>(led3, <span class="text-teal-300">LOW</span>);  <span class="text-slate-500">// Apaga o LED</span>
+        <span class="text-amber-400">noTone</span>(Buzzer); <span class="text-slate-500">// Para o som</span>
+      }
       }</code></pre>
-                </li>
-              </ol>
-            </div>
-          </article>
+        </div>  
 
-          <!-- Desafio 3 -->
-          <article class="bloco-desafio bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4" aria-labelledby="titulo-desafio-3">
-            <div class="flex items-center space-x-3">
-              <span class="px-3 py-1 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-lg text-xs font-bold">Desafio 3</span>
-              <h3 id="titulo-desafio-3" class="text-lg font-bold text-white">Iluminação inteligente com três níveis</h3>
-            </div>
 
-            <div class="space-y-1">
-              <h4 class="text-sm font-bold text-teal-300">Situação-problema</h4>
-              <p class="text-sm text-slate-300">
-                Uma empresa deseja desenvolver um sistema de iluminação que consiga identificar diferentes níveis de luminosidade.
-              </p>
-              <p class="text-sm text-slate-300">
-                Diferentemente dos desafios anteriores, agora o sistema deverá apresentar três comportamentos.
-              </p>
-            </div>
 
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Sua missão</h4>
-              <p class="text-sm text-slate-300">Programe o Arduino para apresentar os seguintes resultados:</p>
-              <div class="overflow-x-auto rounded-xl border border-slate-800">
-                <table class="w-full text-left text-sm text-slate-300">
-                  <thead class="bg-slate-950 text-xs uppercase text-teal-300 border-b border-slate-800">
-                    <tr>
-                      <th scope="col" class="px-4 py-3 font-bold">Valor do LDR</th>
-                      <th scope="col" class="px-4 py-3 font-bold">Situação</th>
-                      <th scope="col" class="px-4 py-3 font-bold">Comportamento do LED</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-800 bg-slate-950/40">
-                    <tr>
-                      <td class="px-4 py-3 font-mono text-xs text-teal-300">Abaixo de 300</td>
-                      <td class="px-4 py-3">Muito escuro</td>
-                      <td class="px-4 py-3">LED piscando</td>
-                    </tr>
-                    <tr>
-                      <td class="px-4 py-3 font-mono text-xs text-teal-300">Entre 300 e 700</td>
-                      <td class="px-4 py-3">Luminosidade intermediária</td>
-                      <td class="px-4 py-3">LED aceso</td>
-                    </tr>
-                    <tr>
-                      <td class="px-4 py-3 font-mono text-xs text-teal-300">Acima de 700</td>
-                      <td class="px-4 py-3">Ambiente muito iluminado</td>
-                      <td class="px-4 py-3">LED apagado</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
 
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-teal-300">Dicas de programação</h4>
-              <ol class="list-decimal list-inside space-y-3 text-sm text-slate-300">
-                <li class="space-y-2">
-                  <span>Primeira condição:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">if</span> (luminosidade &lt; <span class="text-amber-300">300</span>) {
-        <span class="text-slate-500">// LED piscando</span>
-      }</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Segunda condição:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">else if</span> (luminosidade &lt;= <span class="text-amber-300">700</span>) {
-        <span class="text-slate-500">// LED aceso</span>
-      }</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Terceira condição:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-purple-400">else</span> {
-        <span class="text-slate-500">// LED apagado</span>
-      }</code></pre>
-                </li>
-                <li class="space-y-2">
-                  <span>Fazendo o LED piscar:</span>
-                  <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto"><code class="language-cpp"><span class="text-teal-400">digitalWrite</span>(pinoLED, <span class="text-teal-300">HIGH</span>);
-      <span class="text-teal-400">delay</span>(<span class="text-amber-300">300</span>);
-      <span class="text-teal-400">digitalWrite</span>(pinoLED, <span class="text-teal-300">LOW</span>);
-      <span class="text-teal-400">delay</span>(<span class="text-amber-300">300</span>);</code></pre>
-                </li>
-              </ol>
-            </div>
-          </article>
-
-        </div>
       </section>
+
 
   <!-- JAVASCRIPT LÓGICA COMPLETA -->
   <script>
